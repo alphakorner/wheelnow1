@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>SpinWin VIP — Tournez la roue & gagnez chez votre commerçant</title>
+
+<!-- ═══ SEO & PARTAGE (recap de lien) ═══ -->
+<meta name="description" content="🎁 Remportez votre cadeau dès maintenant grâce à votre commerçant ! Scannez, tournez la roue VIP et gagnez des récompenses exclusives. Gratuit, en 3 clics.">
+<meta property="og:title" content="🎁 Remportez votre cadeau dès maintenant !">
+<meta property="og:description" content="Votre commerçant vous offre une chance de gagner : tournez la roue VIP et remportez des cadeaux exclusifs. Gratuit · Sans application · En 3 clics ⚡">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="SpinWin VIP">
+<meta property="og:image" content="icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🎁 Remportez votre cadeau dès maintenant !">
+<meta name="twitter:description" content="Tournez la roue VIP de votre commerçant et gagnez des cadeaux exclusifs. Gratuit ⚡">
+
+<!-- ═══ PWA ═══ -->
+<meta name="theme-color" content="#0A0814">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SpinWin VIP">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Fond ambiance -->
+<div class="bg-fx"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div><div class="grain"></div></div>
+<div id="confetti-layer"></div>
+<div id="toast"></div>
+
+<!-- ════════════════════ PAGE : ACCUEIL (style fiplink) ════════════════════ -->
+<section class="page active" id="page-home">
+  <header class="app-head">
+    <div class="logo">🎰</div>
+    <div><b>SPIN<span>WIN</span></b><small>ESPACE V.I.P</small></div>
+    <button class="icon-btn" onclick="openModal('modal-notifs')">🔔</button>
+  </header>
+
+  <img id="home-logo" class="hidden" style="max-height:64px;margin:0 auto 14px;display:block" alt="Logo commerce">
+
+  <div class="banner" onclick="go('auth')">
+    <span class="tag">🎟️ 1 tour offert</span>
+    <h3>Cadeaux<br>Mystères</h3>
+    <p>Tournez la roue de <b id="home-bizname">LE GRAND VIP</b> et gagnez <b id="home-gift">Menu Offert</b> !</p>
+    <span class="pill">JOUER</span>
+    <span class="big-emo">🎁</span>
+  </div>
+
+  <div class="banner gold" onclick="go('card')">
+    <span class="tag">GAGNEZ +1 🟡</span>
+    <h3>Tamponnez<br>votre carte</h3>
+    <p>Code caisse à chaque passage — <b>cumulez vos tampons fidélité</b></p>
+    <span class="pill">MA CARTE</span>
+    <span class="big-emo">💳</span>
+  </div>
+
+  <p class="center-note">Revenez chaque jour pour jouer aux jeux !</p>
+
+  <h2 class="actions-title">Actions disponibles</h2>
+  <div class="action-row" id="act-review">
+    <div class="a-txt">⭐ Laisser un avis Google<small>+ soutien à votre <span id="home-biztype">restaurant</span></small></div>
+    <button class="btn-valid" onclick="actionReview()">Valider</button>
+  </div>
+  <div class="action-row" id="act-insta">
+    <div class="a-txt">📸 Nous suivre sur Instagram<small>+ offres exclusives</small></div>
+    <button class="btn-valid" onclick="actionInsta()">Valider</button>
+  </div>
+  <div class="action-row">
+    <div class="a-txt">🎰 Tourner la roue VIP<small>+ 1 chance de cadeau 🎁</small></div>
+    <button class="btn-valid" onclick="go('auth')">Valider</button>
+  </div>
+
+  <button class="btn-mega" onclick="go('auth')"><span class="btn-shine"></span>🚀 JOUER MAINTENANT</button>
+  <p style="text-align:center;font-size:11.5px;color:var(--ink-dim);margin-top:12px">En participant vous acceptez les <a href="#" style="color:var(--violet)" onclick="openModal('modal-cgu');return false">conditions générales</a></p>
+
+  <div class="marquee"><div class="marquee-track" id="winners-ticker"></div></div>
+
+  <footer class="home-footer">
+    <div class="foot-brand">⬡ ALPHA OS</div>
+    <p>SaaS & web apps pour restaurants et commerçants — Groupe Alpha Nex · Strasbourg</p>
+    <p>📞 03 53 63 03 32</p>
+    <p class="foot-credit" id="secret-trigger">© By Brice Jct — Alpha OS — Groupe Alpha Nex Strasbourg</p>
+  </footer>
+</section>
+
+<!-- ════════════════════ PAGE : AUTH ════════════════════ -->
+<section class="page" id="page-auth">
+  <div class="auth-card glass-strong">
+    <div class="auth-coin">🎰</div>
+    <h2 class="auth-title">JEU CONCOURS</h2>
+    <p class="auth-sub">DE VOTRE <span id="auth-biztype">RESTAURANT</span></p>
+    <p class="auth-tag">✅ Inscription en moins de 3 clics · 🎁 <span id="auth-gift">Menu offert</span> à gagner !</p>
+
+    <div class="auth-tabs">
+      <button class="atab active" data-tab="signup" onclick="authTab('signup')">🆕 S'inscrire</button>
+      <button class="atab" data-tab="login" onclick="authTab('login')">🔑 Se connecter</button>
+    </div>
+
+    <form id="form-signup" class="auth-form" onsubmit="return doSignup(event)">
+      <div class="frow"><input required id="su-prenom" placeholder="Prénom"><input required id="su-nom" placeholder="Nom"></div>
+      <input required type="email" id="su-email" placeholder="Email">
+      <input required type="tel" id="su-tel" placeholder="Téléphone">
+      <div class="frow"><input required type="password" id="su-pass" minlength="6" placeholder="Mot de passe (6 min.)"><input required id="su-cp" placeholder="Code postal" maxlength="5"></div>
+      <button class="btn-mega sm" type="submit">🚀 CRÉER MON COMPTE VIP</button>
+    </form>
+
+    <form id="form-login" class="auth-form hidden" onsubmit="return doLogin(event)">
+      <input required type="email" id="li-email" placeholder="Email">
+      <input required type="password" id="li-pass" placeholder="Mot de passe">
+      <button class="btn-mega sm" type="submit">🎰 ACCÉDER AU JEU</button>
+    </form>
+
+    <div class="auth-or"><span>ou continuer avec</span></div>
+    <div class="oauth-row">
+      <button class="oauth-btn" onclick="oauthSoon('Google')"><svg viewBox="0 0 24 24" width="20"><path fill="#4285F4" d="M21.35 11.1H12v2.9h5.35c-.5 2.5-2.6 3.9-5.35 3.9a6 6 0 1 1 0-12c1.5 0 2.9.55 4 1.55l2.15-2.15A9 9 0 1 0 12 21c5.2 0 8.95-3.65 8.95-8.8 0-.4-.05-.75-.1-1.1Z"/></svg> Google</button>
+      <button class="oauth-btn" onclick="oauthSoon('Apple')"> Apple</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ PAGE : ROUE ════════════════════ -->
+<section class="page" id="page-wheel">
+  <header class="topbar glass">
+    <button class="icon-btn" onclick="goBack()">‹</button>
+    <div class="topbar-mid"><b id="wheel-bizname">LE GRAND VIP</b><small>✦ Tentez votre chance ✦</small></div>
+    <button class="icon-btn" onclick="go('card')">💳</button>
+  </header>
+
+  <div class="event-banner hidden" id="event-banner">⚡ MODE ÉVÉNEMENT — DOUBLE CHANCES ! ⚡</div>
+
+  <div class="wheel-stage">
+    <div class="wheel-glow"></div>
+    <div class="wheel-flap" id="wheel-flap">▼</div>
+    <div class="wheel-outer">
+      <svg id="wheel-svg" viewBox="0 0 360 360"></svg>
+      <button class="wheel-hub" id="hub-btn" onclick="spin()">SPIN<small>VIP</small></button>
+    </div>
+  </div>
+
+  <button class="btn-mega" id="spin-btn" onclick="spin()"><span class="btn-shine"></span>⚡ TOURNER LA ROUE ⚡</button>
+  <p class="spin-locked hidden" id="spin-locked">🔒 Vous avez déjà joué — revenez bientôt !</p>
+
+  <div class="history glass">
+    <h3>📊 Mon historique de jeu</h3>
+    <div id="history-list"><p class="empty">Aucune partie jouée pour l'instant 😄</p></div>
+  </div>
+
+  <div class="wheel-foot">
+    <b id="wheel-bizname2">LE GRAND VIP</b> · Merci & à bientôt ✦
+    <div id="wheel-bizinfo" class="bizinfo"></div>
+  </div>
+</section>
+
+<!-- ════════════════════ PAGE : CARTE FIDÉLITÉ (style pass Wallet) ════════════════════ -->
+<section class="page" id="page-card">
+  <header class="topbar glass">
+    <button class="icon-btn" onclick="goBack()">‹</button>
+    <div class="topbar-mid"><b>Ma carte de fidélité</b><small>Présentez-la en caisse</small></div>
+    <button class="icon-btn" onclick="go('wheel')">🎰</button>
+  </header>
+
+  <div class="pass" id="loyalty-card">
+    <div class="pass-band">
+      <div class="p-logo" id="lc-logo">🎁</div>
+      <div class="p-right"><small id="lc-biztype">RESTAURANT</small><b id="lc-bizname">LE GRAND VIP</b><small id="lc-owner" style="margin-top:3px;letter-spacing:.06em">—</small></div>
+    </div>
+    <div class="pass-mid">
+      <div class="ring-wrap"><div class="ring" id="lc-ring"><div id="lc-ring-emo">🎁</div></div><small id="lc-ring-label">10 tampons</small></div>
+      <div class="pass-points"><div class="pp-lab">Vous avez</div><div class="pp-num" id="lc-count">0</div><div class="pp-sub">Tampon(s)</div></div>
+    </div>
+    <div class="pass-strip"><small>Présentez cette carte en caisse</small><b>Tapez le code du jour pour tamponner ⬇</b></div>
+    <div class="pass-stamps"><div class="stamps" id="stamps-grid"></div></div>
+    <div class="pass-reward">🎉 <span id="lc-rewardtxt">10 tampons = 1 cadeau offert</span></div>
+    <div class="pass-code"><div class="barcode-box"><div class="barcode" id="lc-barcode"></div><small id="lc-num">N° fidélité : ····</small></div></div>
+  </div>
+
+  <div class="stamp-zone glass">
+    <h3>➕ Ajouter un tampon</h3>
+    <p>Demandez le <b>code du jour</b> en caisse, ou faites scanner votre carte.</p>
+    <div class="frow"><input id="stamp-code" placeholder="Code caisse (ex: 4827)" maxlength="6"><button class="btn-gold" onclick="addStamp()">Tamponner</button></div>
+    <p class="hint" id="stamp-hint">1 tampon maximum toutes les 2 heures.</p>
+  </div>
+
+  <div class="frow card-actions">
+    <button class="btn-gold" onclick="downloadCard()">📥 Télécharger ma carte</button>
+    <button class="btn-gold ghost" onclick="addToWallet()">📲 Ajouter au Wallet</button>
+  </div>
+</section>
+
+<!-- ════════════════════ PAGE : ADMIN ════════════════════ -->
+<section class="page" id="page-admin">
+  <div class="admin-shell">
+    <nav class="adm-rail" id="adm-rail">
+      <button class="rail-toggle" onclick="toggleRail()">☰</button>
+      <button class="rail-item active" data-v="dash" onclick="admView('dash')"><i>📊</i><span>Dashboard</span></button>
+      <button class="rail-item" data-v="settings" onclick="admView('settings')"><i>⚙️</i><span>Paramètres</span></button>
+      <button class="rail-item" data-v="users" onclick="admView('users')"><i>👥</i><span>Clients</span></button>
+      <button class="rail-item" data-v="proba" onclick="admView('proba')"><i>🎮</i><span>Modes de jeu</span></button>
+      <button class="rail-item" data-v="notifs" onclick="admView('notifs')"><i>🔔</i><span>Notifications</span></button>
+      <button class="rail-item" data-v="emails" onclick="admView('emails')"><i>📧</i><span>Campagnes mail</span></button>
+      <button class="rail-item" data-v="qr" onclick="admView('qr')"><i>🔲</i><span>QR Code</span></button>
+      <button class="rail-item" data-v="reviews" onclick="admView('reviews')"><i>⭐</i><span>Avis négatifs</span></button>
+      <button class="rail-item" data-v="card" onclick="admView('card')"><i>💳</i><span>Carte fidélité</span></button>
+      <button class="rail-item danger" onclick="admLogout()"><i>🚪</i><span>Quitter</span></button>
+    </nav>
+
+    <main class="adm-main" id="adm-main">
+      <header class="adm-head"><h2 id="adm-title">📊 Dashboard</h2><span class="live-dot">LIVE</span></header>
+
+      <!-- DASHBOARD -->
+      <div class="adm-view active" id="av-dash">
+        <div class="kpis">
+          <div class="kpi glass"><b id="k-users">0</b><span>Clients total</span></div>
+          <div class="kpi glass"><b id="k-spins">0</b><span>Parties jouées</span></div>
+          <div class="kpi glass"><b id="k-wins">0</b><span>Cadeaux gagnés</span></div>
+          <div class="kpi glass"><b id="k-stamps">0</b><span>Tampons fidélité</span></div>
+          <div class="kpi glass"><b id="k-today">0</b><span>Inscrits aujourd'hui</span></div>
+          <div class="kpi glass"><b id="k-online">0</b><span>Connectés (24h)</span></div>
+        </div>
+        <div class="glass adm-block"><h3>🕐 Activité récente</h3><div id="dash-feed"></div></div>
+      </div>
+
+      <!-- PARAMÈTRES -->
+      <div class="adm-view" id="av-settings">
+        <div class="glass adm-block">
+          <h3>⚙️ Infos du commerce — synchro temps réel chez tous les clients</h3>
+          <label>Nom du commerce<input id="s-name"></label>
+          <label>Type d'établissement<select id="s-type"><option>Restaurant</option><option>Boulangerie</option><option>Traiteur</option><option>Magasin de vêtements</option><option>Boutique</option><option>Bar</option><option>Salon</option><option>Commerce</option></select></label>
+          <label>Cadeau à gagner<input id="s-gift"></label>
+          <div class="frow"><label>📞 Téléphone<input id="s-tel"></label><label>✉️ Email<input id="s-email"></label></div>
+          <label>📍 Adresse<input id="s-addr"></label>
+          <label>🕐 Horaires<input id="s-hours"></label>
+          <label>📝 Description<textarea id="s-desc" rows="2"></textarea></label>
+          <div class="frow"><label>🌐 Lien avis Google<input id="s-google"></label><label>📸 Instagram<input id="s-insta"></label></div>
+          <label>🖼️ URL du logo (PNG transparent recommandé)<input id="s-logo" placeholder="https://…/logo.png"></label>
+          <button class="btn-gold" onclick="saveSettings()">💾 TOUT SAUVEGARDER</button>
+        </div>
+      </div>
+
+      <!-- CLIENTS -->
+      <div class="adm-view" id="av-users">
+        <div class="glass adm-block">
+          <h3>👥 Liste des clients — 🟢 = gagnant récent · cliquez pour le dossier complet</h3>
+          <div class="frow"><input id="u-search" placeholder="🔍 Rechercher…" oninput="renderUsers()"><button class="btn-gold ghost" onclick="exportCSV()">📊 Export Excel</button></div>
+          <div class="users-list" id="users-list"></div>
+        </div>
+      </div>
+
+      <!-- MODES DE JEU -->
+      <div class="adm-view" id="av-proba">
+        <div class="glass adm-block">
+          <h3>🎮 Contrôle des probabilités — synchronisé pour TOUS les joueurs</h3>
+          <label>Gagner toutes les X roues (compteur global)<input type="number" id="p-freq" min="1" value="50"></label>
+          <p class="hint">Ex : 50 → le système compte chaque partie de chaque client ; la 50ᵉ partie jouée (tous clients confondus) est gagnante, puis le compteur repart.</p>
+          <div class="mode-row"><div><b>🎉 Mode Événement Spécial</b><small>Double les chances pendant X minutes (1/50 → 1/25)</small></div><label class="sw"><input type="checkbox" id="p-event" onchange="toggleEvent()"><span></span></label></div>
+          <div class="frow"><label>Durée (minutes)<input type="number" id="p-eventmin" value="60" min="1"></label><span class="badge" id="p-eventstate">● INACTIF</span></div>
+          <div class="mode-row"><div><b>🎲 Mode Roue Aléatoire</b><small>Ignore le compteur : ~22% de chance pure à chaque tour</small></div><label class="sw"><input type="checkbox" id="p-random" onchange="saveProba()"><span></span></label></div>
+          <p class="hint">Compteur global actuel : <b id="p-counter">0</b> partie(s) depuis le dernier gain.</p>
+          <button class="btn-gold" onclick="saveProba()">💾 Appliquer</button>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div class="adm-view" id="av-notifs">
+        <div class="glass adm-block">
+          <h3>🔔 Notification push — envoyée à tous les clients abonnés</h3>
+          <label>Titre<input id="n-title" placeholder="🎁 Offre flash chez Le Grand VIP !"></label>
+          <label>Message<textarea id="n-body" rows="3" placeholder="Ce soir -20% sur tout le menu, venez vite !"></textarea></label>
+          <p class="hint">Abonnés push sur cet appareil/base : <b id="n-subs">0</b></p>
+          <button class="btn-gold" onclick="adminSendPush()">🔔 Envoyer à tous les clients</button>
+          <p class="hint">⚙️ L'envoi multi-appareils réel passera par Supabase + un Cloudflare Worker (clés VAPID) — déjà prévu dans config.js. En attendant, l'envoi fonctionne sur tous les navigateurs ayant autorisé ce site.</p>
+        </div>
+      </div>
+
+      <!-- EMAILS -->
+      <div class="adm-view" id="av-emails">
+        <div class="glass adm-block">
+          <h3>📧 Campagne email (Resend) — relancez vos clients en période calme</h3>
+          <label>Objet<input id="e-subject" placeholder="🍽️ Nouveau menu d'automne — venez le découvrir !"></label>
+          <label>Mise en avant (produit / plat / promo)<input id="e-highlight" placeholder="Burger Signature à 9,90€ ce week-end"></label>
+          <label>Message<textarea id="e-body" rows="4" placeholder="Cher client, nous avons le plaisir de…"></textarea></label>
+          <div class="frow"><button class="btn-gold ghost" onclick="previewEmail()">👁️ Aperçu du mail</button><button class="btn-gold" onclick="sendCampaign()">🚀 Envoyer à tous (Resend)</button></div>
+          <div id="email-preview" class="email-preview hidden"></div>
+          <p class="hint">⚙️ La clé API Resend se branchera dans config.js via Cloudflare Worker (jamais exposée côté client).</p>
+        </div>
+      </div>
+
+      <!-- QR -->
+      <div class="adm-view" id="av-qr">
+        <div class="glass adm-block">
+          <h3>🔲 QR Code permanent — accès direct au jeu</h3>
+          <label>URL de la page<input id="qr-url"></label>
+          <button class="btn-gold" onclick="genQR()">🔲 Générer le QR Code</button>
+          <div class="qr-out" id="qr-out"></div>
+          <p class="hint">✅ Actif à vie · ✅ Haute qualité impression · ✅ Compatible tous smartphones</p>
+        </div>
+        <div class="glass adm-block">
+          <h3>🔑 Code caisse du jour (tampons fidélité)</h3>
+          <p>Code à afficher en caisse aujourd'hui : <b class="day-code" id="day-code">····</b></p>
+          <p class="hint">Le code change automatiquement chaque jour. Le client le saisit sur sa carte → +1 tampon (max 1 / 2h, contrôlé par l'app).</p>
+        </div>
+      </div>
+
+      <!-- AVIS -->
+      <div class="adm-view" id="av-reviews">
+        <div class="glass adm-block">
+          <h3>📥 Avis négatifs (≤ 2⭐) — interceptés avant Google</h3>
+          <p class="hint">✅ Les avis 3-5⭐ sont redirigés vers Google/Instagram · ❌ Les 1-2⭐ arrivent ici, en privé.</p>
+          <div id="reviews-list"><p class="empty">Aucun avis négatif pour le moment 🎉</p></div>
+        </div>
+      </div>
+
+      <!-- CARTE -->
+      <div class="adm-view" id="av-card">
+        <div class="glass adm-block">
+          <h3>💳 Carte de fidélité — réglages synchronisés en live sur toutes les cartes clients</h3>
+          <label>Nombre de tampons pour un cadeau<input type="number" id="c-max" min="3" max="20" value="10"></label>
+          <label>Récompense fidélité<input id="c-reward" placeholder="1 menu offert"></label>
+          <button class="btn-gold" onclick="saveCardCfg()">💾 Sauvegarder</button>
+        </div>
+        <div class="glass adm-block danger-zone">
+          <h3>⚠️ Zone dangereuse</h3>
+          <p>Supprime tous les clients et remet les compteurs à zéro. Irréversible.</p>
+          <button class="btn-danger" onclick="resetAll()">🗑️ RESET COMPLET</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ════════════════════ PAGE : DÉTAIL CLIENT (admin) ════════════════════ -->
+<section class="page" id="page-userdetail">
+  <header class="topbar glass">
+    <button class="icon-btn" onclick="goBack()">‹</button>
+    <div class="topbar-mid"><b>Dossier client</b><small>Informations complètes</small></div><span></span>
+  </header>
+  <div id="userdetail-body"></div>
+</section>
+
+<!-- ════════════════════ MODALES ════════════════════ -->
+<div class="modal" id="modal-admincode"><div class="modal-box glass-strong">
+  <h3>🛡️ ACCÈS SÉCURISÉ</h3>
+  <p class="hint">Console admin — chaque action est journalisée. Toute tentative d'intrusion est tracée et transmise.</p>
+  <input type="password" id="admin-code" placeholder="Code serveur" autocomplete="off">
+  <button class="btn-gold" onclick="checkAdminCode()">🔓 Accéder à l'admin</button>
+  <button class="btn-link" onclick="closeModals()">Annuler</button>
+</div></div>
+
+<div class="modal" id="modal-perms"><div class="modal-box glass-strong">
+  <div class="big-ico">🛰️</div>
+  <h3>Améliorez votre expérience VIP</h3>
+  <p>Pour les <b>vibrations de la roue</b> 🎰, les <b>sons casino</b> 🔊 et vous prévenir de vos <b>cadeaux</b> 🎁, l'app a besoin de votre accord.</p>
+  <button class="btn-gold" onclick="grantPerms()">Autoriser & jouer 🚀</button>
+  <button class="btn-link" onclick="skipPerms()">Plus tard</button>
+</div></div>
+
+<div class="modal" id="modal-notifs"><div class="modal-box glass-strong">
+  <div class="big-ico">🔔</div>
+  <h3>Activez les notifications</h3>
+  <p>Soyez prévenu·e des <b>offres exclusives</b> et de vos <b>gains</b>. Une demande va s'afficher en haut du navigateur : touchez <b>« Autoriser »</b>.</p>
+  <button class="btn-gold" onclick="askNotifs()">🔔 Activer les notifications</button>
+  <button class="btn-link" onclick="closeModals()">Plus tard</button>
+</div></div>
+
+<div class="modal" id="modal-win"><div class="modal-box glass-strong win-box">
+  <div class="big-ico bounce">🏆</div>
+  <h3>FÉLICITATIONS !</h3>
+  <div class="win-prize" id="win-prize">🎁 Menu Offert</div>
+  <p>📸 <b>Faites une capture d'écran</b> et présentez-la en caisse pour récupérer votre cadeau ! Votre gain est sauvegardé dans votre historique.</p>
+  <p class="hint">⏳ Valable 7 jours uniquement.</p>
+  <button class="btn-gold" onclick="afterResult()">✨ SUPER, MERCI !</button>
+</div></div>
+
+<div class="modal" id="modal-lose"><div class="modal-box glass-strong">
+  <div class="big-ico">🎲</div>
+  <h3>C'est bien tenté !</h3>
+  <p>Pas de chance cette fois… <b>Revenez vite</b> chez <span id="lose-bizname">votre commerçant</span> pour retenter votre chance ! 🎁</p>
+  <button class="btn-gold" onclick="afterResult()">🔥 JE REVIENDRAI !</button>
+</div></div>
+
+<div class="modal" id="modal-review"><div class="modal-box glass-strong">
+  <h3>⭐ Avant de tourner la roue…</h3>
+  <p>Notez votre expérience en 1 clic — ça aide énormément votre commerçant 🙏</p>
+  <div class="stars" id="stars-row"></div>
+  <button class="btn-gold" id="review-confirm" onclick="confirmReview()" disabled>✅ CONFIRMER & JOUER</button>
+  <button class="btn-link" onclick="skipReviewGate()">Passer →</button>
+</div></div>
+
+<div class="modal" id="modal-review-neg"><div class="modal-box glass-strong">
+  <div class="big-ico">💬</div>
+  <h3>Votre avis nous est précieux</h3>
+  <p>Dites-nous ce qui n'a pas plu — votre message part <b>par email directement au responsable</b> (et non sur Google). Ensuite, à vous de jouer ! 🎰</p>
+  <textarea id="neg-msg" rows="3" placeholder="Votre message…"></textarea>
+  <button class="btn-gold" onclick="sendNegReview()">📩 ENVOYER AU RESPONSABLE & JOUER</button>
+  <button class="btn-link" onclick="skipReviewGate()">Passer cette étape →</button>
+</div></div>
+
+<div class="modal" id="modal-review-pos"><div class="modal-box glass-strong">
+  <div class="big-ico">⭐</div>
+  <h3>Dernière étape !</h3>
+  <p>Aidez <b id="pos-bizname">votre commerce</b> en moins de 10 secondes 🙏</p>
+  <a class="btn-gold blocklink" id="pos-google" target="_blank" onclick="setTimeout(reviewPosDone,400)">🌐 LAISSER UN AVIS GOOGLE</a>
+  <a class="btn-gold ghost blocklink" id="pos-insta" target="_blank">📸 NOUS SUIVRE SUR INSTAGRAM</a>
+  <button class="btn-gold ghost blocklink" onclick="reviewPosDone()">✅ C'EST FAIT — JOUER 🎰</button>
+  <button class="btn-link" onclick="skipReviewGate()">Passer cette étape →</button>
+</div></div>
+
+<div class="modal" id="modal-cgu"><div class="modal-box glass-strong scrolly">
+  <h3>📋 Conditions générales</h3>
+  <p><b>Art. 1 — Organisateur :</b> le jeu est organisé par l'établissement affiché sur cette page. Plateforme : Alpha OS, Strasbourg.</p>
+  <p><b>Art. 2 — Participation :</b> ouverte à toute personne majeure, gratuite et sans obligation d'achat.</p>
+  <p><b>Art. 3 — Modalités :</b> résultat déterminé aléatoirement selon un algorithme paramétré par l'organisateur.</p>
+  <p><b>Art. 4 — RGPD :</b> données utilisées uniquement pour la gestion du jeu, conservées 12 mois maximum.</p>
+  <p><b>Art. 5 — Droit applicable :</b> droit français.</p>
+  <button class="btn-gold" onclick="closeModals()">Fermer</button>
+</div></div>
+
+<!-- ════════ Barre de navigation basse ════════ -->
+<nav class="bottom-nav" id="bottom-nav">
+  <button class="bn-item active" data-p="home" onclick="go('home')"><span>🏠</span>Accueil</button>
+  <button class="bn-item" data-p="wheel" onclick="navTo('wheel')"><span>🎰</span>Jouer</button>
+  <button class="bn-item" data-p="card" onclick="navTo('card')"><span>💳</span>Carte</button>
+  <button class="bn-item" data-p="profil" onclick="openProfil()"><span>👤</span>Profil</button>
+</nav>
+
+<div class="modal" id="modal-profil"><div class="modal-box glass-strong">
+  <div class="big-ico">👤</div>
+  <h3 id="prof-name">Mon profil</h3>
+  <p id="prof-info">—</p>
+  <button class="btn-gold" onclick="closeModals();go('card')">💳 Ma carte de fidélité</button>
+  <button class="btn-gold ghost blocklink" onclick="doLogout()">🚪 Se déconnecter</button>
+  <button class="btn-link" onclick="closeModals()">Fermer</button>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="supa.js"></script>
+<script src="store.js"></script>
+<script src="audio.js"></script>
+<script src="wheel.js"></script>
+<script src="app.js"></script>
+<script src="admin.js"></script>
+<script src="push.js"></script>
+</body>
+</html>
